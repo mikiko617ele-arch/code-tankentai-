@@ -1,0 +1,39 @@
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{color-scheme:light;--ink:#584534;--rose:#ae647e;--line:#d4b9aa;--mint:#e2edcf;--pink:#f6dce6;--blue:#dcecf4;--yellow:#fff0c0}
+body{margin:0;background:repeating-linear-gradient(45deg,#f7eddb,#f7eddb 4px,#f3e7d2 5px,#f3e7d2 8px);font-family:system-ui,-apple-system,sans-serif;color:var(--ink)}
+main{max-width:760px;margin:auto;padding:10px 12px 6px;text-align:center}
+header{display:flex;align-items:center;justify-content:center;gap:8px;background:#f7dce6;border:2px dashed #cf9aaa;border-radius:22px;padding:4px;min-height:66px}
+header img{width:clamp(56px,15vw,104px);height:65px;object-fit:contain}
+h1{font-size:clamp(22px,5vw,30px);margin:0;line-height:1.2}.subtitle{font-size:12px;font-weight:600}
+button,select{font:inherit;color:var(--ink);border:1px solid #baa48f;border-radius:12px;background:#fff9ee;padding:8px 10px;cursor:pointer;min-height:40px}
+button{font-weight:700;touch-action:manipulation}button:focus-visible,select:focus-visible{outline:3px solid #8975ae;outline-offset:2px}button[disabled]{opacity:.5;cursor:default}
+.instrument{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.instrument-btn{background:#fffaf0;font-size:15px}
+.instrument-btn[aria-pressed=true]{background:#e0edcf;border:2px solid #7a9e65;box-shadow:0 2px 0 #afc29e}
+.instrument-btn[aria-pressed=true]:before{content:"✓ ";font-weight:900}
+.panel{background:#fffaf0;border:2px dashed #d9b4c3;border-radius:20px;padding:9px;margin:0 0 5px;box-shadow:0 3px 0 #ead7c5}
+.modes{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.modes button{font-size:13px;padding:8px 3px;min-width:0}
+.modes button:nth-child(1){background:var(--pink)}.modes button:nth-child(2){background:var(--mint)}.modes button:nth-child(3){background:var(--blue)}.modes button:nth-child(4){background:var(--yellow)}
+.modes button[aria-pressed=true]{border:2px solid #87654f;box-shadow:inset 0 -3px #b99b82;font-weight:850}
+.filters{display:flex;gap:6px;justify-content:center;align-items:end;margin:6px 0;flex-wrap:wrap}.filters label{font-size:10px;text-align:left;display:flex;flex-direction:column;gap:2px;flex:1 1 100px;max-width:240px;font-weight:700}.filters select{font-size:14px;max-width:100%;background:#fff9e5;min-height:34px;padding:4px 7px}
+#flowers{background:#edf3dc;border-radius:11px;padding:4px 7px;min-height:28px;font-size:12px;display:flex;justify-content:center;gap:3px;align-items:center;flex-wrap:wrap}
+.flower{color:var(--c);font-size:20px;line-height:1;text-shadow:0 1px #a78c70;animation:bloom .3s ease-out}@keyframes bloom{from{transform:scale(.2)}to{transform:scale(1)}}
+#question{font-size:clamp(27px,6vw,36px);font-weight:900;line-height:1.1}#hint{font-size:12px;font-weight:600;color:#876c60;white-space:normal}.question-line{display:flex;gap:10px;align-items:center;justify-content:center;margin:8px 0 3px;min-height:33px}
+#score-wrap{position:relative;background:#fff;border:1px solid #ecded3;border-radius:12px;min-height:70px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+#score{width:100%;height:102px;display:block}#score.dual{height:155px}#score-cover{position:absolute;inset:0;display:grid;place-items:center;font-size:13px;background:#fff;color:#876c60}
+.keyboard-title{display:flex;align-items:center;justify-content:space-between;padding:3px 4px;font-size:12px;font-weight:800;text-align:left}
+#handNotes,#footNotes{color:#9b6077;font-weight:700;font-size:12px}
+.keyboard{position:relative;display:flex;isolation:isolate;height:clamp(80px,13vh,128px);margin:0 auto 3px;max-width:690px;touch-action:manipulation}
+.keyboard button{border-radius:0 0 5px 5px;margin:0;padding:0 0 4px;border:1px solid #998c80;display:flex;align-items:flex-end;justify-content:center;font-size:clamp(9px,2.6vw,14px);min-height:0;font-weight:600}
+.keyboard .white{flex:1;background:#fff;min-width:0}
+.keyboard .black{position:absolute;top:0;height:62%;background:#514b49;color:#fff;z-index:2;font-size:10px;box-shadow:0 2px 2px #0003}
+.keyboard .selected{background:#e5a9ba!important;color:#49343c!important;box-shadow:inset 0 -4px #b66b89}
+.pedal{height:clamp(52px,8vh,70px);max-width:540px}.pedal .white{background:#f8eddb}.pedal .selected{background:#b9d59e!important;box-shadow:inset 0 -4px #759e56}
+#footNotes{color:#648052}
+#choices{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:9px 0}#choices button{font-size:22px;background:#e1edf5}#choices button.correct{background:#dcecc9;border:2px solid #729659}#choices button.wrong{background:#f9dce6}
+#msg{min-height:25px;font-size:13px;font-weight:700;margin:4px 0 2px;display:grid;place-items:center}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.actions button{min-width:0;font-size:clamp(11px,2.8vw,14px);padding:7px 2px}
+#play,#whole{background:var(--blue)}#check{background:var(--pink)}#clear{background:var(--yellow)}#next{background:var(--mint)}#whole{min-height:32px;font-size:12px;padding:4px 12px;margin-top:5px}
+#sequence{display:flex;justify-content:center;gap:4px;margin-top:5px}.step{border-radius:10px;padding:4px 9px;background:#f5eadb;font-size:13px;font-weight:700}.step.active{background:#f3d3e0;outline:1px solid #b96c89}.step.done{background:#dceac8}
+footer{font-size:11px;color:#9e8371;display:flex;justify-content:space-between;margin:7px 4px}footer a{color:#886b54}
+@media(max-width:400px){main{padding:5px 6px}header img{height:49px}header{min-height:55px}.panel{padding:6px}.instrument{margin:5px 0}.instrument-btn{min-height:36px;padding:5px}.modes button{padding:6px 2px;min-height:36px}.filters{margin:4px 0}#score{height:87px}#score.dual{height:125px}.keyboard{height:79px}.pedal{height:48px}.question-line{margin:5px 0 3px}.actions button{min-height:39px}}
+@media(min-width:650px) and (max-height:650px){main{max-width:880px;padding:4px 8px}header img{height:43px}header{min-height:48px}.instrument{margin:4px 0}.instrument-btn{min-height:31px;padding:4px}.panel{padding:6px}.modes button{min-height:32px;padding:4px}.filters{margin:3px 0}#score{height:75px}#score.dual{height:95px}.keyboard{height:72px}.pedal{height:45px}.question-line{margin:4px 0}.actions button{min-height:34px;padding:4px}}

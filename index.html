@@ -1,5 +1,49 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f5e6ce"><link rel="manifest" href="manifest.json"><title>コード探検隊</title><style>*{box-sizing:border-box}body{margin:0;background:repeating-linear-gradient(45deg,#f7eddb,#f7eddb 4px,#f3e7d2 5px,#f3e7d2 8px);font-family:system-ui,sans-serif;color:#594638}main{max-width:720px;margin:auto;padding:12px;text-align:center}section{background:#fffaf0;border:2px dashed #c9a988;border-radius:20px;padding:12px;margin:8px 0}h1{margin:4px;font-size:26px}button,select{font:inherit;border:1px solid #b8a18b;border-radius:12px;background:#e3edcf;color:#594638;padding:10px;cursor:pointer}select{max-width:100%}#keys{position:relative;height:150px;display:flex;margin:10px auto;max-width:620px;touch-action:manipulation}.white{flex:1;background:#fff;border:1px solid #998c80;border-radius:0 0 8px 8px;padding:0;display:flex;align-items:end;justify-content:center;padding-bottom:8px;font-size:12px}.black{position:absolute;top:0;height:62%;width:5.5%;background:#514b49;color:white;border:1px solid #333;border-radius:0 0 5px 5px;padding:0;z-index:2;font-size:10px}.selected{background:#e5a9ba!important;color:#49343c!important}#question{font-size:36px;font-weight:bold;margin:8px}#msg{min-height:28px}#flowers{font-size:23px;min-height:32px}.row{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}svg{max-width:100%;height:85px}header{display:flex;align-items:center;justify-content:center;gap:8px;background:#f7dce6;border:2px dashed #cf9aaa;border-radius:24px;padding:5px}header img{width:clamp(55px,16vw,100px);height:75px;object-fit:contain}h1{font-size:clamp(20px,5vw,30px)}section{border-color:#d9b4c3;box-shadow:0 3px 0 #ead7c5}#level{background:#fff0bc}#mode{background:#d8e9f5}#play{background:#d8e9f5}#check{background:#f6d4e3}#clear{background:#fff0bc}#next{background:#dceac8}#flowers{background:#edf3dc;border-radius:14px;padding:5px;font-size:17px;min-height:34px}#score{height:112px;width:100%;background:#fff;border-radius:12px}#question{margin:3px}#keys{height:clamp(95px,19vh,150px)}.flower{display:inline-block;color:var(--c);font-size:25px;line-height:1;text-shadow:0 1px #a78c70;animation:bloom .3s ease-out}@keyframes bloom{from{transform:scale(.2)}to{transform:scale(1)}}@media(max-height:650px){main{padding:5px}header img{height:48px}section{padding:6px;margin:4px 0}#score{height:90px}button,select{padding:7px}} </style><main><header><img src="sloth.webp" alt="ナマケモノ"><div><h1>コード探検隊</h1><small>V2</small></div><img src="hedgehog.webp" alt="ハリネズミ"></header><div>エレクトーンの左手・和音レッスン</div><section><div class="row"><select id="level"><option value="1">1 長三和音</option><option value="2">2 短三和音</option><option value="3">3 属七の和音</option><option value="4">4 転回形</option><option value="5">5 コードネーム総合</option></select><select id="mode"><option value="learn">おぼえる</option><option value="quiz">クイズ</option></select></div><div id="flowers" aria-live="polite">🌱 お花畑 0輪</div><div id="question"></div><div id="hint"></div><svg viewBox="0 0 300 132" id="score"></svg><div id="keys"></div><div id="msg" aria-live="polite"></div><div class="row"><button id="play">♪ お手本</button><button id="check">答え合わせ</button><button id="clear">やり直す</button><button id="next">次へ →</button></div></section><small>鍵盤をタップして和音を作ろう</small></main><script>
-const $=id=>document.getElementById(id), names=['C','D♭','D','E♭','E','F','F♯','G','A♭','A','B♭','B'], jp=['ド','レ♭','レ','ミ♭','ミ','ファ','ファ♯','ソ','ラ♭','ラ','シ♭','シ'];let selected=new Set(),target=[],count=0,done=false,ctx,root=0,quality='',inv=0;const whites=[0,2,4,5,7,9,11,12,14,16,17,19,21,23];for(let i=0;i<14;i++){let n=whites[i],b=document.createElement('button');b.className='white';b.dataset.n=n;b.textContent=jp[n%12];$('keys').append(b);if(i<13&&whites[i+1]-n===2){let k=document.createElement('button');k.className='black';k.dataset.n=n+1;k.style.left=((i+1)/14*100-2.75)+'%';k.textContent=names[(n+1)%12];$('keys').append(k)}}function sound(ns){try{ctx??=new (window.AudioContext||window.webkitAudioContext)();ctx.resume();for(const n of ns){let o=ctx.createOscillator(),g=ctx.createGain();o.type='triangle';o.frequency.value=130.813*2**(n/12);g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.09,ctx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.8);o.connect(g).connect(ctx.destination);o.start();o.stop(ctx.currentTime+.85)}}catch(e){$('msg').textContent='音声を再生できませんでした'}}function garden(){let colors=['#db779c','#e1ad42','#a58bcf','#79b8d0'];$('flowers').innerHTML=Array.from({length:Math.min(count,20)},(_,i)=>`<span class="flower" style="--c:${colors[i%4]}">✿</span>`).join('')+' '+count+'輪'}
-function drawScore(ns){let h='';for(let y=40;y<=88;y+=12)h+=`<path d="M25 ${y}H275" stroke="#66584e"/>`;h+='<path d="M36 58 C20 35 62 30 62 51 C62 72 42 82 30 85 C49 71 56 58 51 45 C46 36 36 42 39 49" fill="#51443b"/><circle cx="70" cy="46" r="2.7"/><circle cx="70" cy="58" r="2.7"/>';let prev=-99,shift=0;for(let n of ns){let pc=n%12,oct=Math.floor(n/12),letter=[0,1,1,2,2,3,3,4,5,5,6,6][pc],step=oct*7+letter,y=58-step*6;/* C3 is second space from bottom */ y=70-step*6;let x=155;if(step-prev===1)shift=shift?0:12;else shift=0;x+=shift;prev=step;for(let ly=28;ly>=y;ly-=12)h+=`<path d="M${x-12} ${ly}h24" stroke="#66584e"/>`;if([1,3,6,8,10].includes(pc))h+=`<text x="${x-24}" y="${y+5}" font-size="16">${pc===6?'♯':'♭'}</text>`;h+=`<ellipse cx="${x}" cy="${y}" rx="7" ry="4.5" fill="#51443b" transform="rotate(-15 ${x} ${y})"/>`}$('score').setAttribute('viewBox','0 -42 300 145');$('score').innerHTML=h}
-function paint(){document.querySelectorAll('[data-n]').forEach(b=>b.classList.toggle('selected',selected.has(+b.dataset.n)))}function newQ(){let l=+$('level').value, roots=l===1?[0,5,7,2,9]:l===2?[9,2,4,7,0]:[0,2,4,5,7,9,10];root=roots[Math.floor(Math.random()*roots.length)];quality=l===1?'':l===2?'m':l===3?'7':['','m','7'][Math.floor(Math.random()*3)];let intervals=quality==='m'?[0,3,7]:quality==='7'?[0,4,7,10]:[0,4,7];target=intervals.map(n=>n+root);inv=l===4?1+Math.floor(Math.random()*(target.length-1)):0;for(let i=0;i<inv;i++)target.push(target.shift()+12);if(target.at(-1)>23){return newQ()}$('question').textContent=names[root]+quality+(inv?' / '+names[target[0]%12]:'');$('hint').textContent=inv?'第'+inv+'転回形': '基本形';selected=new Set($('mode').value==='learn'?target:[]);done=false;$('msg').textContent=$('mode').value==='learn'?target.map(n=>jp[n%12]).join('・'):'鍵盤を選んでね';drawScore($('mode').value==='learn'?target:[]);paint()}$('keys').onclick=e=>{let b=e.target.closest('[data-n]');if(!b)return;let n=+b.dataset.n;selected.has(n)?selected.delete(n):(selected.add(n),sound([n]));paint()};$('play').onclick=()=>sound(target);$('clear').onclick=()=>{selected.clear();paint();$('msg').textContent='もう一度選んでね'};$('next').onclick=()=>{if($('mode').value==='learn'&&!done){count++;garden()}newQ()};$('level').onchange=$('mode').onchange=newQ;$('check').onclick=()=>{let a=[...selected].sort((a,b)=>a-b),ok=a.length===target.length&&a.every((n,i)=>n%12===target[i]%12);if(ok){$('msg').textContent='正解！ 🌸';sound(a);if(!done){count++;done=true;garden();drawScore(target)}}else $('msg').textContent='音の組み合わせと順番を確認してね'};newQ();if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-</script></html>
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5e6ce">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>コード探検隊</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<main>
+<header><img src="sloth.webp" alt="ナマケモノ"><div><h1>コード探検隊</h1><span class="subtitle">和音を見つけよう♪</span></div><img src="hedgehog.webp" alt="ハリネズミ"></header>
+<div class="instrument" role="group" aria-label="楽器">
+<button id="piano" class="instrument-btn" aria-pressed="false">🎹 ピアノ</button>
+<button id="electone" class="instrument-btn" aria-pressed="true">エレクトーン</button>
+</div>
+<section class="panel">
+<div class="modes" role="group" aria-label="練習モード">
+<button data-mode="learn">おぼえる</button><button data-mode="quiz">こたえる</button><button data-mode="ear">おみみ</button><button data-mode="sequence">つなげる</button>
+</div>
+<div class="filters">
+<label id="levelLabel">レベル<select id="level"><option value="1">1 長三和音</option><option value="2">2 短三和音</option><option value="3">3 属七の和音</option><option value="4">4 転回形</option><option value="5">5 コード総合</option></select></label>
+<label id="handLabel" hidden>手<select id="hand"><option value="right">右手</option><option value="left">左手</option></select></label>
+<label id="keyLabel" hidden>調<select id="key"></select></label>
+<label id="scopeLabel" hidden>練習範囲<select id="scope"><option value="free">調を選ぶ</option><option value="10">10級の調</option><option value="9">9級の調</option><option value="8">8級の調</option><option value="7">7級の調</option><option value="6">6級の調</option></select></label>
+</div>
+<div id="flowers" aria-live="polite"></div>
+<div id="sequence" hidden></div>
+<div class="question-line"><div id="question"></div><div id="hint"></div></div>
+<div id="score-wrap"><svg id="score" role="img" aria-label="和音の楽譜"></svg><div id="score-cover" hidden>答え合わせで楽譜が出るよ</div></div>
+<div id="keyboard-area">
+<div class="keyboard-title"><span id="handTitle">左手</span><span id="handNotes"></span></div>
+<div id="keys" class="keyboard" aria-label="手の鍵盤"></div>
+<div id="pedal-area">
+<div class="keyboard-title"><span>足鍵盤</span><span id="footNotes"></span></div>
+<div id="pedals" class="keyboard pedal" aria-label="足鍵盤"></div>
+</div>
+</div>
+<div id="choices" hidden aria-label="コードの選択肢"></div>
+<div id="msg" role="status" aria-live="polite"></div>
+<div class="actions"><button id="play">♪ 聴く</button><button id="check">答え合わせ</button><button id="clear">やり直す</button><button id="next">次へ →</button></div>
+<button id="whole" hidden>♪ カデンツを通して聴く</button>
+</section>
+<footer><a href="../ongaku-hiroba/">音楽ひろばへ</a><span>V3</span></footer>
+</main>
+</body></html>
